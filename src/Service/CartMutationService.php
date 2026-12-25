@@ -108,7 +108,8 @@ final class CartMutationService
         $this->lifecycleGuard->assertActive($cart, 'update item quantity on');
 
         foreach ($cart->getItems() as $item) {
-            if ((int) $item->getId() === $cartItemId) {
+            $itemId = $item->getId();
+            if (null !== $itemId && $itemId === $cartItemId) {
                 $item->changeQuantity($quantity);
                 $cart->touch();
                 $this->cartRepository->save($cart);
@@ -128,7 +129,8 @@ final class CartMutationService
         $this->lifecycleGuard->assertActive($cart, 'remove item from');
 
         foreach ($cart->getItems() as $item) {
-            if ((int) $item->getId() === $cartItemId) {
+            $itemId = $item->getId();
+            if (null !== $itemId && $itemId === $cartItemId) {
                 $cart->removeItem($item);
                 $this->cartRepository->save($cart);
 
